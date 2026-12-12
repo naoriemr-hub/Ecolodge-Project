@@ -78,13 +78,22 @@ def analyse(text: str, anchor, side: str = "after", window: int = 300,
     return {"found": True, "price": price, "status": status}
 
 
+def decode(r) -> str:
+    """requests lit en ISO-8859-1 quand le serveur n'indique pas de charset :
+    « € » devient « â\x82¬ » et plus rien ne correspond. On essaie UTF-8 d'abord."""
+    try:
+        return r.content.decode("utf-8")
+    except UnicodeDecodeError:
+        return r.text
+
+
 def fetch(url: str, retries: int = 2):
     err = "?"
     for i in range(retries + 1):
         try:
             r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
             if r.status_code == 200:
-                return r.text, None
+                return decode(r), None
             err = f"HTTP {r.status_code}"
         except requests.RequestException as e:
             err = str(e)
