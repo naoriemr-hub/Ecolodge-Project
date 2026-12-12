@@ -90,6 +90,8 @@ def main() -> int:
     new, changes, cache = {}, [], {}
 
     for s in cfg["sources"]:
+        if s.get("enabled", True) is False:
+            continue
         url = s["url"]
         if url not in cache:
             cache[url] = fetch(url)
@@ -97,7 +99,10 @@ def main() -> int:
         html, err = cache[url]
         if html is None:
             prev = old.get(s["id"], {})
-            new[s["id"]] = {**prev, "name": s["name"], "url": url,
+            last = prev.get("price") or prev.get("last_known_price")
+            new[s["id"]] = {"name": s["name"], "url": url, "units": s.get("units"),
+                            "found": False, "price": None, "status": "erreur (page inaccessible)",
+                            "last_known_price": last, "expected_price": s.get("expected_price"),
                             "last_error": err, "checked_at": now}
             continue
         res = analyse(page_text(html), s["anchor"], s.get("price_side", "after"),
@@ -105,8 +110,9 @@ def main() -> int:
         res["expected_price"] = s.get("expected_price")
         rec = {"name": s["name"], "url": url, "units": s.get("units"),
                **res, "last_error": None, "checked_at": now}
+        rec["last_known_price"] = rec["price"] or (old.get(s["id"]) or {}).get("last_known_price")
         prev = old.get(s["id"])
-        if prev and (prev.get("price") != rec["price"] or prev.get("status") != rec["status"]):
+        if prev and not str(prev.get("status", "")).startswith("erreur") and (prev.get("price") != rec["price"] or prev.get("status") != rec["status"]):
             changes.append({"id": s["id"], "at": now,
                             "from": {"price": prev.get("price"), "status": prev.get("status")},
                             "to": {"price": rec["price"], "status": rec["status"]}})
@@ -127,10 +133,13 @@ def write_report(state: dict, changes: list, now: str) -> None:
              "| Bien | Prix (€) | Statut | Unités | Contrôle | Erreur |", "|---|---|---|---|---|---|"]
     for r in state.values():
         p = f"{r['price']:,}".replace(",", " ") if r.get("price") else "?"
+        err_txt = r.get("last_error") or ""
+        if err_txt and r.get("last_known_price"):
+            err_txt += " (dernier prix connu : " + f"{r['last_known_price']:,}".replace(",", " ") + ")"
         exp = r.get("expected_price")
         ctrl = "" if not exp else ("OK" if r.get("price") == exp else "à vérifier (prix ≠ référence)")
         lines.append(f"| [{r['name']}]({r['url']}) | {p} | {r.get('status','?')} | "
-                     f"{r.get('units','')} | {ctrl} | {r.get('last_error') or ''} |")
+                     f"{r.get('units') or ''} | {ctrl} | {err_txt} |")
     if changes:
         lines += ["", "## Changements depuis le dernier passage"]
         lines += [f"- **{c['id']}** : {c['from']} → {c['to']}" for c in changes]
