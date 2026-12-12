@@ -10,8 +10,10 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (compatible; ecolodge-invest-bot/1.0; veille perso)"
-PRICE_RE = re.compile(r"(?<![\d/])(\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d{4,7})[ \u00a0\u202f]*(?:€|eur|euros|\$)", re.I)
-NORM = str.maketrans({"\u00a0": " ", "\u202f": " ", "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"'})
+PRICE_RE = re.compile(r"(?<![\d/])(\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d{4,7})\s*(?:€|eur|euros|\$)", re.I)
+import unicodedata
+NORM = {i: " " for i in range(0x80, 0x3100) if unicodedata.category(chr(i)) == "Zs"}
+NORM.update({0x2019: "'", 0x2018: "'", 0x201C: '"', 0x201D: '"'})
 SOLD_RE = re.compile(r"\b(vendu|sold|plus disponible|annonce expir[ée]e)\b", re.I)
 
 
@@ -90,6 +92,29 @@ def fetch(url: str, retries: int = 2):
     return None, err
 
 
+def write_debug(s: dict, url: str, html: str, txt: str, res: dict) -> None:
+    """Écrit data/debug/<id>.txt pour comprendre pourquoi un prix n'a pas été lu."""
+    dbg = ROOT / "data" / "debug"
+    dbg.mkdir(parents=True, exist_ok=True)
+    anchors = s["anchor"] if isinstance(s["anchor"], list) else [s["anchor"]]
+    ctx = "(ancre introuvable)"
+    for a in anchors:
+        i = txt.lower().find(a.translate(NORM).lower())
+        if i != -1:
+            ctx = f"ancre utilisee: {a!r} a la position {i}\n{txt[i:i + 1500]!r}"
+            break
+    euros = [txt[max(0, m.start() - 70): m.end() + 10] for m in re.finditer("€", txt)][:8]
+    out = [f"url: {url}", f"statut: {res.get('status')} | prix: {res.get('price')}",
+           f"longueur html: {len(html)} | longueur texte: {len(txt)}",
+           "--- 1500 caracteres apres l'ancre (repr, montre les caracteres speciaux) ---", ctx,
+           "--- toutes les occurrences de € (70 caracteres avant) ---"]
+    out += [repr(e) for e in euros] or ["(aucun symbole € dans le texte extrait)"]
+    if not res.get("found"):
+        out += ["--- 700 premiers caracteres du HTML brut ---", html[:700],
+                "--- 1200 premiers caracteres du texte ---", txt[:1200]]
+    (dbg / f"{s['id']}.txt").write_text("\n".join(out) + "\n")
+
+
 def main() -> int:
     (ROOT / "data").mkdir(exist_ok=True)
     cfg = yaml.safe_load((ROOT / "config/sources.yaml").read_text())
@@ -118,13 +143,8 @@ def main() -> int:
         res = analyse(txt, s["anchor"], s.get("price_side", "after"),
                       s.get("window", 300), s.get("check_sold", True))
         res["expected_price"] = s.get("expected_price")
-        if not res["found"]:
-            dbg = ROOT / "data" / "debug"
-            dbg.mkdir(parents=True, exist_ok=True)
-            (dbg / f"{s['id']}.txt").write_text(
-                f"url: {url}\nlongueur html: {len(html)}\nlongueur texte: {len(txt)}\n"
-                f"--- 700 premiers caracteres du HTML brut ---\n{html[:700]}\n"
-                f"--- 1200 premiers caracteres du texte extrait ---\n{txt[:1200]}\n")
+        if not res["found"] or res["price"] is None:
+            write_debug(s, url, html, txt, res)
         rec = {"name": s["name"], "url": url, "units": s.get("units"),
                **res, "last_error": None, "checked_at": now}
         rec["last_known_price"] = rec["price"] or (old.get(s["id"]) or {}).get("last_known_price")
