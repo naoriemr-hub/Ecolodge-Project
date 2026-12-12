@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (compatible; ecolodge-invest-bot/1.0; veille perso)"
 PRICE_RE = re.compile(r"(?<![\d/])(\d{1,3}(?:[ \u00a0\u202f.]\d{3})+|\d{4,7})[ \u00a0\u202f]*(?:€|eur|euros|\$)", re.I)
+NORM = str.maketrans({"\u00a0": " ", "\u202f": " ", "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"'})
 SOLD_RE = re.compile(r"\b(vendu|sold|plus disponible|annonce expir[ée]e)\b", re.I)
 
 
@@ -24,10 +25,10 @@ def page_text(html: str) -> str:
         t.decompose()
     txt = soup.get_text("\n")
     txt = re.sub(r"[ \t\r\f\v]+", " ", txt)          # garde les \n et les espaces insécables
-    return re.sub(r"\n\s*\n+", "\n", txt).strip()
+    return re.sub(r"\n\s*\n+", "\n", txt).strip().translate(NORM)
 
 
-def analyse(text: str, anchor: str, side: str = "after", window: int = 300,
+def analyse(text: str, anchor, side: str = "after", window: int = 300,
             check_sold: bool = True) -> dict:
     """Prix + statut du bien repéré par `anchor`.
 
@@ -37,9 +38,17 @@ def analyse(text: str, anchor: str, side: str = "after", window: int = 300,
     "before" pour le badge), afin de ne pas attraper le bien voisin.
     Limite connue : un badge VENDU placé avant le titre d'un bien en mode "after" est raté.
     """
-    idx = text.lower().find(anchor.lower())
+    anchors = anchor if isinstance(anchor, list) else [anchor]
+    idx, used = -1, ""
+    for a in anchors:
+        a = a.translate(NORM)
+        idx = text.lower().find(a.lower())
+        if idx != -1:
+            used = a
+            break
     if idx == -1:
         return {"found": False, "price": None, "status": "introuvable"}
+    anchor = used
     a_end = idx + len(anchor)
     if side == "before":
         lo = max(0, idx - window)
@@ -105,9 +114,17 @@ def main() -> int:
                             "last_known_price": last, "expected_price": s.get("expected_price"),
                             "last_error": err, "checked_at": now}
             continue
-        res = analyse(page_text(html), s["anchor"], s.get("price_side", "after"),
+        txt = page_text(html)
+        res = analyse(txt, s["anchor"], s.get("price_side", "after"),
                       s.get("window", 300), s.get("check_sold", True))
         res["expected_price"] = s.get("expected_price")
+        if not res["found"]:
+            dbg = ROOT / "data" / "debug"
+            dbg.mkdir(parents=True, exist_ok=True)
+            (dbg / f"{s['id']}.txt").write_text(
+                f"url: {url}\nlongueur html: {len(html)}\nlongueur texte: {len(txt)}\n"
+                f"--- 700 premiers caracteres du HTML brut ---\n{html[:700]}\n"
+                f"--- 1200 premiers caracteres du texte extrait ---\n{txt[:1200]}\n")
         rec = {"name": s["name"], "url": url, "units": s.get("units"),
                **res, "last_error": None, "checked_at": now}
         rec["last_known_price"] = rec["price"] or (old.get(s["id"]) or {}).get("last_known_price")
