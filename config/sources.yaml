@@ -75,4 +75,3 @@ sources:
     units: 10
     expected_price: 840000
     check_sold: false
-
