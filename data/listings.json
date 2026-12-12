@@ -3,36 +3,36 @@
     "name": "Hôtel en activité, Vohilava - STM-H-004 (BEST IMMO)",
     "url": "https://www.bestimmostm.com/biens/hotel-en-activite-en-bord-de-mer-vohilava-stm-h-004/",
     "units": 4,
-    "found": false,
+    "found": true,
     "price": null,
-    "status": "introuvable",
+    "status": "actif",
     "expected_price": 480000,
     "last_error": null,
-    "checked_at": "2026-12-12T21:38:34+00:00",
+    "checked_at": "2026-12-12T21:54:49+00:00",
     "last_known_price": null
   },
   "bestimmo-h002": {
     "name": "Ancien hôtel de charme 1 ha, à rénover - STM-H-002 (BEST IMMO)",
     "url": "https://www.bestimmostm.com/biens/ancien-etablissement-haut-de-gamme-en-bord-de-mer-stm-h-002/",
     "units": null,
-    "found": false,
+    "found": true,
     "price": null,
-    "status": "introuvable",
+    "status": "actif",
     "expected_price": 450000,
     "last_error": null,
-    "checked_at": "2026-12-12T21:38:34+00:00",
+    "checked_at": "2026-12-12T21:54:49+00:00",
     "last_known_price": null
   },
   "bestimmo-h001": {
     "name": "Écolodge en activité, Île aux Nattes - STM-H-001 (BEST IMMO)",
     "url": "https://www.bestimmostm.com/biens/propriete-en-bord-de-lagon-maison-de-maitre-et-cinq-habitations-ile-aux-nattes-stm-h-001/",
     "units": 5,
-    "found": false,
+    "found": true,
     "price": null,
-    "status": "introuvable",
+    "status": "actif",
     "expected_price": 495000,
     "last_error": null,
-    "checked_at": "2026-12-12T21:38:34+00:00",
+    "checked_at": "2026-12-12T21:54:49+00:00",
     "last_known_price": null
   },
   "ravoraha": {
@@ -44,7 +44,7 @@
     "status": "inconnu (à confirmer)",
     "expected_price": 840000,
     "last_error": null,
-    "checked_at": "2026-12-12T21:38:34+00:00",
+    "checked_at": "2026-12-12T21:54:49+00:00",
     "last_known_price": 840000
   }
 }

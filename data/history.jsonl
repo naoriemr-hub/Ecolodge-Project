@@ -1,3 +1,6 @@
 {"id": "vohilava", "at": "2026-12-12T14:23:24+00:00", "from": {"price": 480000, "status": "actif"}, "to": {"price": null, "status": "actif"}}
 {"id": "ravoraha", "at": "2026-12-12T14:23:24+00:00", "from": {"price": null, "status": "actif"}, "to": {"price": 840000, "status": "inconnu (à confirmer)"}}
 {"id": "vohilava", "at": "2026-12-12T14:31:08+00:00", "from": {"price": null, "status": "actif"}, "to": {"price": null, "status": "introuvable"}}
+{"id": "vohilava", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
+{"id": "bestimmo-h002", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
+{"id": "bestimmo-h001", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
