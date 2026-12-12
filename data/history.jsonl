@@ -4,3 +4,6 @@
 {"id": "vohilava", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
 {"id": "bestimmo-h002", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
 {"id": "bestimmo-h001", "at": "2026-12-12T21:54:49+00:00", "from": {"price": null, "status": "introuvable"}, "to": {"price": null, "status": "actif"}}
+{"id": "vohilava", "at": "2026-12-12T22:02:32+00:00", "from": {"price": null, "status": "actif"}, "to": {"price": 480000, "status": "actif"}}
+{"id": "bestimmo-h002", "at": "2026-12-12T22:02:32+00:00", "from": {"price": null, "status": "actif"}, "to": {"price": 450000, "status": "actif"}}
+{"id": "bestimmo-h001", "at": "2026-12-12T22:02:32+00:00", "from": {"price": null, "status": "actif"}, "to": {"price": 495000, "status": "actif"}}
