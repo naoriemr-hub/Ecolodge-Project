@@ -9,7 +9,7 @@ sources:
   - id: vohilava
     name: Hôtel en activité, Vohilava - STM-H-004 (BEST IMMO)
     url: https://www.bestimmostm.com/biens/hotel-en-activite-en-bord-de-mer-vohilava-stm-h-004/
-    anchor: Hôtel en activité en bord de mer, Vohilava
+    anchor: ["Hôtel en activité en bord de mer, Vohilava", "STM-H-004 · Hôtel", "STM-H-004"]
     window: 1500
     units: 4
     expected_price: 480000
@@ -17,13 +17,13 @@ sources:
   - id: bestimmo-h002
     name: Ancien hôtel de charme 1 ha, à rénover - STM-H-002 (BEST IMMO)
     url: https://www.bestimmostm.com/biens/ancien-etablissement-haut-de-gamme-en-bord-de-mer-stm-h-002/
-    anchor: Ancien hôtel de charme pieds dans l'eau
+    anchor: ["Ancien hôtel de charme pieds dans l'eau", "STM-H-002 · Hôtel", "STM-H-002"]
     window: 1500
     expected_price: 450000
   - id: bestimmo-h001
     name: Écolodge en activité, Île aux Nattes - STM-H-001 (BEST IMMO)
     url: https://www.bestimmostm.com/biens/propriete-en-bord-de-lagon-maison-de-maitre-et-cinq-habitations-ile-aux-nattes-stm-h-001/
-    anchor: Écolodge en activité les pieds dans le lagon
+    anchor: ["Écolodge en activité les pieds dans le lagon", "STM-H-001 · Hôtel", "STM-H-001"]
     window: 1500
     units: 5
     expected_price: 495000
