@@ -4,11 +4,11 @@
     "url": "https://www.bestimmostm.com/hotel-a-vendre-bord-de-mer-vohilava-sainte-marie/",
     "units": 4,
     "found": true,
-    "price": 480000,
+    "price": null,
     "status": "actif",
     "expected_price": 480000,
     "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "checked_at": "2026-12-12T14:23:24+00:00"
   },
   "hotel-east": {
     "name": "Hotel East (Ceraolo)",
@@ -18,8 +18,8 @@
     "price": null,
     "status": "actif",
     "expected_price": 250000,
-    "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "last_error": "HTTP 404",
+    "checked_at": "2026-12-12T14:23:24+00:00"
   },
   "eco-lodge-nattes": {
     "name": "Eco-lodge Ile aux Nattes (Ceraolo)",
@@ -29,8 +29,8 @@
     "price": 6450000,
     "status": "actif",
     "expected_price": 450000,
-    "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "last_error": "HTTP 404",
+    "checked_at": "2026-12-12T14:23:24+00:00"
   },
   "st-mary-resort": {
     "name": "St Mary Tropical Resort Club (Ceraolo)",
@@ -40,29 +40,29 @@
     "price": null,
     "status": "actif",
     "expected_price": 1260000,
-    "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "last_error": "HTTP 404",
+    "checked_at": "2026-12-12T14:23:24+00:00"
   },
   "terrain-vohiberanto": {
     "name": "Terrain Vohiberanto (Ceraolo, terrain nu)",
-    "url": "https://www.ceraolo-immobilier.com/",
+    "url": "https://www.ceraolo-immobilier.com/achat",
     "units": 0,
     "found": true,
     "price": null,
     "status": "actif",
     "expected_price": 250000,
-    "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "last_error": "HTTP 404",
+    "checked_at": "2026-12-12T14:23:24+00:00"
   },
   "ravoraha": {
-    "name": "Ecolodge Le Ravoraha (annonce 2021, à reconfirmer)",
+    "name": "Ecolodge Le Ravoraha (annonce de 2021, probablement périmée)",
     "url": "https://www.koolsaina.com/petites-annonces-malgaches/55272/hotel-tres-repute-a-vendre-ile-sainte-marie-ecolodge-le-ravoraha/",
     "units": 10,
     "found": true,
-    "price": null,
-    "status": "actif",
+    "price": 840000,
+    "status": "inconnu (à confirmer)",
     "expected_price": 840000,
     "last_error": null,
-    "checked_at": "2026-10-25T19:13:41+00:00"
+    "checked_at": "2026-12-12T14:23:24+00:00"
   }
 }
