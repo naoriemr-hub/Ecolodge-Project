@@ -1,1 +1,0 @@
-Photos originales du bien
