@@ -8,7 +8,7 @@
     "status": "actif",
     "expected_price": 480000,
     "last_error": null,
-    "checked_at": "2026-12-23T13:10:36+00:00",
+    "checked_at": "2026-12-24T13:18:40+00:00",
     "last_known_price": 480000
   },
   "bestimmo-h002": {
@@ -20,7 +20,7 @@
     "status": "actif",
     "expected_price": 450000,
     "last_error": null,
-    "checked_at": "2026-12-23T13:10:36+00:00",
+    "checked_at": "2026-12-24T13:18:40+00:00",
     "last_known_price": 450000
   },
   "bestimmo-h001": {
@@ -32,7 +32,7 @@
     "status": "actif",
     "expected_price": 495000,
     "last_error": null,
-    "checked_at": "2026-12-23T13:10:36+00:00",
+    "checked_at": "2026-12-24T13:18:40+00:00",
     "last_known_price": 495000
   },
   "ravoraha": {
@@ -44,7 +44,7 @@
     "status": "inconnu (à confirmer)",
     "expected_price": 840000,
     "last_error": null,
-    "checked_at": "2026-12-23T13:10:36+00:00",
+    "checked_at": "2026-12-24T13:18:40+00:00",
     "last_known_price": 840000
   }
 }
