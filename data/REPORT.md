@@ -1,4 +1,4 @@
-# Veille annonces — 2026-12-27T12:43:36+00:00
+# Veille annonces — 2026-12-28T15:40:39+00:00
 
 | Bien | Prix (€) | Statut | Unités | Contrôle | Erreur |
 |---|---|---|---|---|---|
